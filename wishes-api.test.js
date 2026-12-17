@@ -20,7 +20,7 @@ test('writes uploaded photos to disk and keeps existing photo paths', () => {
     paths,
   )
   assert.equal(saved[0].image, '/sample-photo.svg')
-  assert.match(saved[1].image, /^\/uploads\/[\w-]+\.png$/)
+  assert.match(saved[1].image, /^uploads\/[\w-]+\.png$/)
   assert.equal(fs.readFileSync(path.join(paths.uploadsDir, path.basename(saved[1].image)), 'utf8'), 'png-bytes')
   assert.deepEqual(JSON.parse(fs.readFileSync(paths.dataFile, 'utf8')), saved)
 })
@@ -46,7 +46,7 @@ test('stores every uploaded slide photo and keeps their order', () => {
   const png = `data:image/png;base64,${Buffer.from('x').toString('base64')}`
   const [wish] = saveWishes([{ id: '1', name: 'A', message: 'cats', style: 'slides', images: ['/old.jpg', png, png] }], tmp())
   assert.equal(wish.images[0], '/old.jpg')
-  assert.match(wish.images[1], /^\/uploads\/.+\.png$/)
+  assert.match(wish.images[1], /^uploads\/.+\.png$/)
   assert.notEqual(wish.images[1], wish.images[2])
 })
 

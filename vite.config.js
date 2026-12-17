@@ -6,6 +6,7 @@ import { wishesApi } from './wishes-api.js'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/nicard/', // GitHub Pages serves the site from kxnjo.github.io/nicard/
   plugins: [
     react(),
     tailwindcss(),

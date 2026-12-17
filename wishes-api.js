@@ -15,7 +15,7 @@ export function saveWishes(wishes, { dataFile, uploadsDir }) {
     const file = `${randomUUID()}.${match[1] === 'jpeg' ? 'jpg' : match[1]}`
     fs.mkdirSync(uploadsDir, { recursive: true })
     fs.writeFileSync(path.join(uploadsDir, file), Buffer.from(match[2], 'base64'))
-    return `/uploads/${file}`
+    return `uploads/${file}` // relative, so it resolves under the /nicard/ base on GitHub Pages and locally
   }
   const saved = wishes.map(({ id, name, message, image = '', images = [], style = 'polaroid' }) => {
     if (![id, name, message].every((v) => typeof v === 'string' && v) || typeof image !== 'string') {

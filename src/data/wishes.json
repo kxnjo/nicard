@@ -3,20 +3,20 @@
     "id": "sample-1",
     "name": "Sample friend",
     "message": "Happy birthday Nic! This is a sample note. Log in as admin (1111) to replace it with real wishes.",
-    "image": "/sample-photo.svg"
+    "image": "sample-photo.svg"
   },
   {
     "id": "sample-2",
     "name": "Another friend",
     "message": "for 13 orphans perhaps",
-    "image": "/sample-photo.svg",
+    "image": "sample-photo.svg",
     "style": "mahjong"
   },
   {
     "id": "8684dd0a-6ccb-4703-bc34-963b50b5fab7",
     "name": "bob",
     "message": "logng askdjnaskjdn john",
-    "image": "/uploads/81fa05ff-35c2-412d-b582-c21591710468.jpg"
+    "image": "uploads/81fa05ff-35c2-412d-b582-c21591710468.jpg"
   },
   {
     "id": "sample-3",
@@ -24,10 +24,10 @@
     "message": "these are the cat photo u demanded and took",
     "image": "",
     "images": [
-      "/sample-slide-1.svg",
-      "/sample-slide-2.svg",
-      "/sample-slide-3.svg",
-      "/sample-slide-4.svg"
+      "sample-slide-1.svg",
+      "sample-slide-2.svg",
+      "sample-slide-3.svg",
+      "sample-slide-4.svg"
     ],
     "style": "slides"
   }

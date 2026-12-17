@@ -5,8 +5,8 @@
   "type": "module",
   "homepage": "https://kxnjo.github.io/nicard",
   "scripts": {
-    "predeploy": "npm run dev",
-    "deploy": "gh-pages -d dist",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist --nojekyll",
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
