@@ -1,6 +1,35 @@
 @import "tailwindcss";
 
 @theme {
+  /* look from the Stitch design "Interactive Birthday E-Card App" */
+  --font-sans: "Capriola", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Boogaloo", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #02315e;
+  --color-sky-gingham: #d4e3ff;
+  --color-sky-wash: #ebf1ff;
+  --color-ink: #1a1c1f;
+  --color-muted: #43474f;
+  --color-line: #c3c6d0;
+
+  /* scrapbook: paper pages and washi tape laid on the gingham tablecloth */
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --color-paper: #fffaf2;
+  --color-cream: #f6ecda;
+  --color-kraft: #d6b88e;
+  --color-blush: #c95f72;
+  --color-tape-pink: rgb(244 190 200 / 0.85);
+  --color-tape-butter: rgb(246 222 150 / 0.85);
+  --color-tape-mint: rgb(190 225 200 / 0.85);
+  --color-tape-sky: rgb(190 214 250 / 0.85);
+
+  /* page turns: the new page slides in on top, the old one slips away underneath */
+  --animate-page-in-right: page-in-right 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+  --animate-page-in-left: page-in-left 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+  --animate-page-out-left: page-out-left 0.55s ease-in forwards;
+  --animate-page-out-right: page-out-right 0.55s ease-in forwards;
+  --animate-rise-in: rise-in 0.6s ease-out both;
+  --animate-float: float 7s ease-in-out infinite;
+
   --animate-flip-in: flip-in 0.7s ease-out;
   --animate-note-in: note-in 0.5s ease-out 0.45s both;
   --animate-draw-in: draw-in 0.4s ease-out;
@@ -56,5 +85,89 @@
       opacity: 0;
       transform: translateX(2rem);
     }
+  }
+
+  @keyframes page-in-right {
+    from {
+      transform: translateX(105%) rotate(4deg);
+    }
+  }
+
+  @keyframes page-in-left {
+    from {
+      transform: translateX(-105%) rotate(-4deg);
+    }
+  }
+
+  @keyframes page-out-left {
+    to {
+      opacity: 0;
+      transform: translateX(-25%) scale(0.94) rotate(-2deg);
+    }
+  }
+
+  @keyframes page-out-right {
+    to {
+      opacity: 0;
+      transform: translateX(25%) scale(0.94) rotate(2deg);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-0.6rem) rotate(8deg);
+    }
+  }
+}
+
+/* a sheet of warm paper with a faint speckle */
+@utility paper {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgb(150 110 50 / 0.07) 0.8px, transparent 0.9px);
+  background-size: 6px 6px;
+  box-shadow:
+    0 1px 2px rgb(2 49 94 / 0.08),
+    0 18px 40px -18px rgb(2 49 94 / 0.35);
+}
+
+/* a torn strip of washi tape; give it a bg-tape-* colour and position it */
+@utility tape {
+  position: absolute;
+  height: 1.6rem;
+  width: 6rem;
+  clip-path: polygon(3% 0, 97% 0, 100% 25%, 97% 50%, 100% 75%, 97% 100%, 3% 100%, 0 75%, 3% 50%, 0 25%);
+  pointer-events: none;
+}
+
+/* notebook lines for longer notes; text sits on the lines */
+@utility ruled {
+  line-height: 2rem;
+  background-image: linear-gradient(transparent calc(2rem - 1px), rgb(2 49 94 / 0.12) calc(2rem - 1px));
+  background-size: 100% 2rem;
+  background-attachment: local;
+}
+
+@layer base {
+  /* pale blue gingham: two half-white stripes crossing over the sky wash */
+  body {
+    background-color: var(--color-sky-wash);
+    background-image:
+      linear-gradient(90deg, rgb(255 255 255 / 0.55) 50%, transparent 50%),
+      linear-gradient(rgb(255 255 255 / 0.55) 50%, transparent 50%);
+    background-size: 28px 28px;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
   }
 }

@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import ECard, { Polaroid } from './ECard.jsx'
+import Lightbox from './Lightbox.jsx'
+import { buildDeck } from './experience/experienceState.js'
 
 const SWIPE_PX = 80 // how far a card must be dragged to count as a swipe
-const arrow = 'grid size-11 shrink-0 place-items-center rounded-full border-2 border-stone-800 text-xl disabled:opacity-30'
+const arrow =
+  'grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white text-xl text-navy shadow-sm hover:bg-sky-gingham disabled:opacity-30'
 
-export default function PolaroidDeck({ wishes }) {
-  const [index, setIndex] = useState(0) // wish on top of the stack
+// A swipeable stack of polaroids. Tapping a wish opens its note (reported through onOpen, so just swiping past doesn't
+// count); decorative photos have no note, so tapping one just shows it bigger.
+export default function PolaroidDeck({ wishes, photos = [], opened = [], onOpen }) {
+  const deck = buildDeck(wishes, photos)
+  const [index, setIndex] = useState(0) // card on top of the stack
   const [open, setOpen] = useState(false)
+  const [enlarged, setEnlarged] = useState(null) // decorative photo shown full screen
   const [drag, setDrag] = useState(null) // { start, dx } while a finger or mouse is down on the top card
   const [flyX, setFlyX] = useState(0) // where the top card flies off to after a swipe
   const moved = useRef(false) // true when the pointer moved, so the click that follows is not a tap
-  const n = wishes.length
+  const topCard = useRef(null)
+  const wasOpen = useRef(false)
+  const n = deck.length
+  const top = n ? index % n : 0 // the deck can shrink under us when wishes are edited
 
   function go(step) {
     if (n < 2 || flyX) return
@@ -23,6 +33,7 @@ export default function PolaroidDeck({ wishes }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.defaultPrevented || enlarged) return
       if (open) return e.key === 'Escape' && setOpen(false)
       if (e.key === 'ArrowRight') go(1)
       if (e.key === 'ArrowLeft') go(-1)
@@ -30,6 +41,12 @@ export default function PolaroidDeck({ wishes }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
+
+  // closing a note puts focus back on the card it came from
+  useEffect(() => {
+    if (wasOpen.current && !open) topCard.current?.focus({ preventScroll: true })
+    wasOpen.current = open
+  }, [open])
 
   function down(e) {
     if (flyX) return
@@ -50,52 +67,69 @@ export default function PolaroidDeck({ wishes }) {
     setDrag(null)
   }
 
-  if (n === 0) return <p className="mt-12 text-center text-stone-500">No polaroid wishes yet.</p>
-  if (open) {
+  function tap(card) {
+    if (moved.current || flyX) return
+    if (card.type === 'photo') return setEnlarged(card.image)
+    setOpen(true)
+    onOpen?.(card.id)
+  }
+
+  if (n === 0) return <p className="mt-12 text-center text-muted">No polaroid wishes yet.</p>
+  if (open && deck[top].type === 'wish') {
     return (
-      <div className="mx-auto mt-8 max-w-5xl">
-        <button onClick={() => setOpen(false)} className="mb-6 underline">
-          ← Back to photos
+      <div className="mx-auto mt-6 max-w-4xl">
+        <button autoFocus onClick={() => setOpen(false)} className="mb-6 font-hand text-2xl text-navy underline decoration-dotted underline-offset-4">
+          ← back to the photos
         </button>
-        <ECard wish={wishes[index]} />
+        <ECard wish={deck[top].wish} />
       </div>
     )
   }
   const x = drag ? drag.dx : flyX
   return (
     <>
-      <div className="mt-12 flex items-center justify-center gap-4 sm:gap-10">
+      <div className="mt-8 flex items-center justify-center gap-2 sm:gap-10">
         <button onClick={() => go(-1)} disabled={n < 2} aria-label="Previous photo" className={arrow}>
           ‹
         </button>
-        <div className="relative h-80 w-64 sm:h-[22rem] sm:w-72">
-          {wishes.map((wish, i) => {
-            const k = (i - index + n) % n // position in the stack, 0 = top
+        <div className="relative h-[19.5rem] w-60 sm:h-[22.5rem] sm:w-72">
+          {deck.map((card, i) => {
+            const k = (i - top + n) % n // position in the stack, 0 = top
             if (k > 2) return null
             const transform = k
               ? `translateY(${k * 12}px) rotate(${k % 2 ? 5 : -5}deg) scale(${1 - k * 0.05})`
-              : `translateX(${x}px) rotate(${x / 20}deg)`
+              : `translateX(${x}px) rotate(${x / 20 + (top % 2 ? 1.5 : -1.5)}deg)`
             const className = `absolute inset-x-0 top-0 ${k === 0 && drag ? '' : 'transition-transform duration-300'}`
+            const isWish = card.type === 'wish'
+            const polaroid = (
+              <Polaroid
+                src={isWish ? card.wish.image : card.image}
+                alt={isWish ? `Photo from ${card.wish.name}` : card.caption || 'A scrapbook photo'}
+                caption={isWish ? `from ${card.wish.name}` : card.caption}
+                stamp={isWish && opened.includes(card.id) ? '♡' : null}
+              />
+            )
             if (k) {
               return (
-                <div key={wish.id} aria-hidden="true" className={className} style={{ transform, zIndex: 3 - k }}>
-                  <Polaroid wish={wish} />
+                <div key={card.id} aria-hidden="true" className={className} style={{ transform, zIndex: 3 - k }}>
+                  {polaroid}
                 </div>
               )
             }
             return (
               <button
-                key={wish.id}
-                aria-label={`Open the wish from ${wish.name}`}
+                key={card.id}
+                ref={topCard}
+                aria-label={isWish ? `Open the wish from ${card.wish.name}${opened.includes(card.id) ? ' (read)' : ''}` : 'Enlarge photo'}
                 onPointerDown={down}
                 onPointerMove={move}
                 onPointerUp={up}
                 onPointerCancel={() => setDrag(null)}
-                onClick={() => !moved.current && !flyX && setOpen(true)}
-                className={`${className} cursor-grab touch-pan-y select-none active:cursor-grabbing`}
+                onClick={() => tap(card)}
+                className={`${className} cursor-grab touch-pan-y rounded-[3px] select-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-navy active:cursor-grabbing`}
                 style={{ transform, zIndex: 3 }}
               >
-                <Polaroid wish={wish} />
+                {polaroid}
               </button>
             )
           })}
@@ -104,9 +138,10 @@ export default function PolaroidDeck({ wishes }) {
           ›
         </button>
       </div>
-      <p className="mt-2 text-center text-sm text-stone-500">
-        {index + 1} / {n} · swipe to browse, tap a photo to open
+      <p className="mt-4 text-center text-sm text-muted">
+        {top + 1} / {n} · swipe to browse, tap a photo to open
       </p>
+      {enlarged && <Lightbox src={enlarged} alt="A scrapbook photo" onClose={() => setEnlarged(null)} />}
     </>
   )
 }
