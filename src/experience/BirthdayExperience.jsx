@@ -6,8 +6,10 @@ import Welcome from './chapters/Welcome.jsx'
 import BirthdayVideo from './chapters/BirthdayVideo.jsx'
 import WrappedWishes from './chapters/WrappedWishes.jsx'
 import WishesChapter from './chapters/WishesChapter.jsx'
+import NicWall from './chapters/NicWall.jsx'
 import MahjongChapter from './chapters/MahjongChapter.jsx'
 import CatGallery from './chapters/CatGallery.jsx'
+import Closing from './chapters/Closing.jsx'
 import DevPanel from './DevPanel.jsx'
 import { fixturesEnabled, withFixtures } from './devFixtures.js'
 
@@ -16,8 +18,10 @@ const VIEWS = {
   'birthday-video': BirthdayVideo,
   'wrapped-wishes': WrappedWishes,
   'birthday-wishes': WishesChapter,
+  'nic-wall': NicWall,
   'thirteen-orphans': MahjongChapter,
   'cat-gallery': CatGallery,
+  closing: Closing,
 }
 const TURN_MS = 600 // just over the 0.55s page-turn animation, so the old page is removed once it has slid away
 

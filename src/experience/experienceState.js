@@ -28,13 +28,15 @@ export function wishProgress(openedWishIds, wishIds) {
   return { opened: wishIds.filter((id) => openedWishIds.includes(id)).length, total: Math.max(REQUIRED_WISHES, wishIds.length) }
 }
 
-// What each page needs before its Continue button shows. The last page (cat gallery) has none: it's the end.
+// What each page needs before its Continue button shows. The last page (closing) has none: it's the end.
 const REQUIREMENTS = {
   welcome: () => true,
   'birthday-video': (state) => state.videoCompleted,
   'wrapped-wishes': () => true,
   'birthday-wishes': (state, wishIds) => wishesDone(state.openedWishIds, wishIds),
+  'nic-wall': () => true,
   'thirteen-orphans': (state) => state.mahjongCompleted,
+  'cat-gallery': () => true, // browse as many or as few cats as she likes
 }
 
 // A page she already continued past stays continuable even if the wishes change later, so nothing relocks.

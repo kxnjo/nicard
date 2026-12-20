@@ -13,6 +13,42 @@ export function Sheet({ children, className = '', tapes = ['bg-tape-pink', 'bg-t
   )
 }
 
+const FLAGS = ['bg-tape-pink', 'bg-tape-butter', 'bg-tape-mint', 'bg-tape-sky']
+// [left %, top %, size, colour, shape, animation delay]
+const CONFETTI = [
+  [6, 30, 'size-2.5', 'bg-tape-pink', 'rounded-full', '0s'],
+  [90, 26, 'h-3 w-1.5', 'bg-tape-sky', 'rotate-12', '1.2s'],
+  [12, 62, 'h-1.5 w-3', 'bg-tape-butter', '-rotate-12', '2.4s'],
+  [86, 58, 'size-2', 'bg-tape-mint', 'rounded-full', '0.6s'],
+  [74, 93, 'h-3 w-1.5', 'bg-tape-pink', 'rotate-45', '1.8s'],
+  [93, 82, 'size-2.5', 'bg-tape-butter', 'rounded-full', '3s'],
+]
+
+// Bunting strung across the top of a Sheet, plus a little floating confetti: the party pages (first and last).
+export function Festoon() {
+  return (
+    <>
+      <div aria-hidden="true" className="absolute inset-x-4 top-4 flex justify-between sm:inset-x-10">
+        {Array.from({ length: 11 }, (_, i) => (
+          <span
+            key={i}
+            className={`h-7 w-5 [clip-path:polygon(0_0,100%_0,50%_100%)] sm:h-9 sm:w-7 ${FLAGS[i % FLAGS.length]}`}
+            style={{ transform: `translateY(${Math.round(Math.sin((i / 10) * Math.PI) * 14)}px)` }}
+          />
+        ))}
+      </div>
+      {CONFETTI.map(([left, top, size, colour, shape, delay]) => (
+        <span
+          key={`${left}-${top}`}
+          aria-hidden="true"
+          className={`absolute ${size} ${colour} ${shape} motion-safe:animate-float`}
+          style={{ left: `${left}%`, top: `${top}%`, animationDelay: delay }}
+        />
+      ))}
+    </>
+  )
+}
+
 export function ContinueButton({ children, onClick }) {
   return (
     <button
@@ -66,7 +102,7 @@ export function ProgressDots({ chapters, current, completed, unlocked, onSelect 
                 aria-current={isCurrent ? 'step' : undefined}
                 aria-label={`Page ${i + 1} of ${chapters.length}, ${state}`}
                 onClick={() => onSelect(id)}
-                className={`group grid h-10 w-9 place-items-center rounded-full disabled:cursor-default ${focusRing} focus-visible:outline-offset-0`}
+                className={`group grid h-10 w-7 place-items-center rounded-full disabled:cursor-default ${focusRing} focus-visible:outline-offset-0`}
               >
                 <span className={`block rounded-full transition-all duration-300 ${dot}`} />
               </button>

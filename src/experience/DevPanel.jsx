@@ -18,9 +18,9 @@ export default function DevPanel({ state, dispatch, wishIds, onAdmin }) {
       muted: state.muted,
       currentChapterId: CHAPTERS[i],
       completedChapterIds: CHAPTERS.slice(0, i),
-      videoCompleted: i > 1,
-      openedWishIds: i > 3 ? wishIds : [],
-      mahjongCompleted: i > 4,
+      videoCompleted: i > CHAPTERS.indexOf('birthday-video'),
+      openedWishIds: i > CHAPTERS.indexOf('birthday-wishes') ? wishIds : [],
+      mahjongCompleted: i > CHAPTERS.indexOf('thirteen-orphans'),
     })
     location.reload()
   }
@@ -43,7 +43,7 @@ export default function DevPanel({ state, dispatch, wishIds, onAdmin }) {
   if (!open) {
     return (
       <button onClick={() => setOpen(true)} className="fixed bottom-2 left-2 z-40 rounded bg-red-600 px-2 py-1 font-mono text-xs text-white opacity-70">
-        dev
+        {fixtures ? 'dev · showing SAMPLE content' : 'dev'}
       </button>
     )
   }

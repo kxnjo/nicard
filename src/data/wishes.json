@@ -1,22 +1,19 @@
 [
   {
     "id": "sample-1",
-    "name": "Sample friend",
-    "message": "Happy birthday Nic! This is a sample note. Log in as admin (1111) to replace it with real wishes.",
-    "image": "sample-photo.svg"
+    "name": "Josh",
+    "message": "hey Nicole, Its Joshua here haha. Happy Birthday to you and wishing you endless Sinclair Happiness and success! cheers to our friendship and may we stay together and grow old together with many more memories to come hehe",
+    "image": "uploads/5069c84b-cd02-4d41-ac81-393e39dd1b28.png",
+    "images": [],
+    "style": "polaroid"
   },
   {
     "id": "sample-2",
     "name": "Another friend",
     "message": "for 13 orphans perhaps",
     "image": "sample-photo.svg",
+    "images": [],
     "style": "mahjong"
-  },
-  {
-    "id": "8684dd0a-6ccb-4703-bc34-963b50b5fab7",
-    "name": "bob",
-    "message": "logng askdjnaskjdn john",
-    "image": "uploads/81fa05ff-35c2-412d-b582-c21591710468.jpg"
   },
   {
     "id": "sample-3",
@@ -24,11 +21,89 @@
     "message": "these are the cat photo u demanded and took",
     "image": "",
     "images": [
-      "sample-slide-1.svg",
-      "sample-slide-2.svg",
-      "sample-slide-3.svg",
-      "sample-slide-4.svg"
+      "uploads/802afde2-1a06-4bd2-9b57-6211ce5c7477.png",
+      "uploads/05af91ae-e1d5-4038-a219-009dbb7a2369.png",
+      "uploads/fb69b091-0398-4679-b2d7-af78c8962a00.png",
+      "uploads/a06e3a43-4d6e-4270-853b-e5623710632c.png",
+      "uploads/d4050068-334a-4c9b-ab7f-4fffaa212425.png",
+      "uploads/abeb5fca-f46d-43c5-8c9c-82738b4fbdef.png",
+      "uploads/4d4d2e0f-27f5-476a-b108-a999c2da4eb8.png",
+      "uploads/38590004-25fe-4311-a5f2-46ad2d9a49b8.png",
+      "uploads/4b53bf6e-12e4-4506-962d-edcc119a7630.png",
+      "uploads/4036de5a-5f31-4d12-b3a3-ab6a8840fc58.png",
+      "uploads/731e6a99-d887-4e44-a4d0-6b723c0a0baf.png",
+      "uploads/1b0c5682-71d6-4c46-bb5f-1e6ddcf9e22f.png",
+      "uploads/64210075-3aff-4d60-bb3c-0a811895710a.png",
+      "uploads/88393cf0-2fdd-48e2-a3fc-8650ecfc19da.png",
+      "uploads/62bb5ee9-6762-4fbd-908c-c5c94946a16d.png",
+      "uploads/cbb09aa0-9582-436a-9f16-01192a710063.png",
+      "uploads/efbe0b35-0061-42a6-874d-9fbff8aa6893.png",
+      "uploads/1a22618c-8f3a-4cd1-9da8-96a08cd41aea.png"
     ],
     "style": "slides"
+  },
+  {
+    "id": "121dd094-dbb0-4518-b484-53378296a3a5",
+    "name": "lee",
+    "message": "hihi Nic, HAPPY BIRTHDAY !!!!   iirc last time you said u often felt gloomy on ur birthdays.. but it's been awhile so maybe that has changed(?) but if not, that's fine as well, i get it !!  just want to wish u good health, all the best on uni, n MOST IMPORTANTLY good luck on ur gacha pulls,, u gambling addict LOL..  may ur future bdays be lovelier, or/and less gloomy  also I originally wanted to send you THAT drawing we did in GB, you know the one... but for the love of me, I couldn't find it  issok tho, i send u a different flashbang",
+    "image": "uploads/1df86d56-fb99-471d-a953-adebfd89321f.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "8e18e352-3ece-471c-9030-457935e68f21",
+    "name": "Agne",
+    "message": "Happy! Birthday! Nic! The one day you are allowed to steal my girls...",
+    "image": "uploads/03f213db-b154-4bca-856a-abfdb5c9274f.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "2749c6d4-8b2a-47d3-b112-c0f98fb7c7e7",
+    "name": "Alicia and Jarrel",
+    "message": "Haven’t met someone so easy to click with so I’m glad we became friends hehe happy birthdaaayyyy Nic ❤️ Pls learn to eat more spicy food",
+    "image": "uploads/7647b95c-5db6-4b43-aa07-88c4300ea93b.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "45a52f0e-c5a2-4402-8b6c-cb25b5a10a28",
+    "name": "jasmgrtea",
+    "message": "happy birthday bbg!! ♡ \ni'm genuinely so glad that i got to meet you. without you, i don't think i would be the person i am today. i'll always be grateful for the impact you've had on my life. you're honestly one of the most amazing people i've ever met and i hope you know how much i appreciate you.  even though we don't really meet or talk as much, you'll always hold a special place in my heart. i hope you're always happy, that life treats you kindly and that everything you work hard for goes well. you deserve nothing but the best and i'll always be rooting for you. love you lots!!",
+    "image": "uploads/20b78534-8a3e-4fca-aabc-c95272162124.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "c5165e46-a026-48b7-aaec-afa3555fe4b1",
+    "name": "Drim",
+    "message": "Hello grandma, old granny, osteoporosis prone woman, aunt (like unc, but yk). Eye emoji. It's your turn now. Eye emoji. Even though we're all apart now, but a part of you is always inside all of us. Eyes emoji eyes emoji eyes emoji. Enjoy JB for now. Eye emoji.\nYou watch out. Eyes emoji.",
+    "image": "uploads/3d5f4841-0683-4db0-b032-ff154b3e4632.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "c374c710-53b2-4253-a240-7790d7a69ff2",
+    "name": "Regi",
+    "message": "hello WIFE!! \ni think there is so much i wanna say but also cant put into words! u have been such a great impact of my life and i cannot imagine my life without you! you literally are one of the few rocks and foundation who stood by me throughout my ups and downs! the one who know me inside out and the one who reaches out :’’)) now i am here letting u know how much u are actually LOVEDDDDDD <3 literally u are the kindest and sweetest person you! you are always in my heart and the bingbongs! i hope this year u feel a little more happier and a little more special <3 \nHAPPY BIRTHDAY WELCOME TO THE 23!!",
+    "image": "uploads/20df832d-e700-435e-877a-e702c1e1f3e6.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "9d65a269-a844-4e71-8e1d-fe918267f88c",
+    "name": "Chery",
+    "message": "Nic!! Bappy hirthday!! Welcome to the 23 club. I love you so much, and I'm grateful to have you by my side for the last 10 years. Enjoy your day <3 ",
+    "image": "uploads/2ccf4b19-35e7-4b18-ae78-a4bab04c5fd8.png",
+    "images": [],
+    "style": "polaroid"
+  },
+  {
+    "id": "9dabeb71-254d-44c6-b7e8-a4e5b3663014",
+    "name": "xh",
+    "message": "HAPPY BIRTHDAY NIC!! Welcome to the big TWO-THREEEEE~~\n\nI hope you're not feeling the old slap you too hard in the face ehehe\nPlease always remember how deeply appreciated you are. I know showing up for everyone else doesn’t always mean people can show up for you in return, so thank you for consistently being that supportive \"villager\" who has all of our backs. ❤️ I hope you always know that we’re right here in your village too! (I'M REALLY SORRY AGAIN FOR NOT BEING THERE IN PERSON TO WISH U KJSNKFJDNF) \n\nanyway, i hope you at least get to have some proper rest and enjoy your very special birthday!! I'll treat you to something when i get back, JUST YOU WATCH\nin the meantime, i wish you the happiest of birthdays this year! may next year be kinder to you and let it be filled with even more joy and laughter. may the sad or bad moments pass by faster, and let us all go through it together, NEVER alone :D \n\nonce again, happy birthday!!",
+    "image": "uploads/02a74fe6-519c-4939-8e52-1846a0c1764d.jpg",
+    "images": [],
+    "style": "polaroid"
   }
 ]

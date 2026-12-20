@@ -1,7 +1,7 @@
 # nicard
 
-Birthday scrapbook for Nic: a passcode page, then six pages in order (birthday card → meme video → "all the wishes,
-wrapped up" → nine polaroid wishes → thirteen-orphans mahjong → cat photos and a closing note).
+Birthday scrapbook for Nic: a passcode page, then eight pages in order (birthday card → meme video → "all the wishes,
+wrapped up" → nine polaroid wishes → the Nic-wall of photos → thirteen-orphans mahjong → cat photos → closing note).
 
 ```sh
 npm install
@@ -13,7 +13,7 @@ npm run build   # static site in dist/
 Live at <https://kxnjo.github.io/nicard/>. Every push to `main` rebuilds and republishes it through
 `.github/workflows/deploy.yml` (GitHub Pages source: "GitHub Actions"). Progress shows in the repo's Actions tab.
 
-- Viewer passcode: `1234`
+- Viewer passcode: `6967`
 - Admin passcode: `1111`. Open it from the dev panel (bottom-left "dev" button, only under `npm run dev`) or by
   adding `#admin` to the URL. Admin's "View cards" shows every card style in tabs.
 
@@ -24,7 +24,8 @@ Live at <https://kxnjo.github.io/nicard/>. Every push to `main` rebuilds and rep
 - **Media**: same file, in `MEDIA`. Files go in `public/` and are written without a leading `/`.
   - `birthdayVideo`: currently `public/videoplayback.mp4`.
   - `backgroundMusic`: currently the MICO mp3 in `public/`. Set it to `null` to turn music off.
-  - `scrapbookPhotos`: extra photos mixed in with the wishes (e.g. put them in `public/scrapbook/`). They never count as wishes.
+  - `scrapbookPhotos`: photos piled around the parcel on the "wrapped up" page and on the Nic-wall, along with the
+    wish photos (files in `public/scrapbook/`).
 - **The nine wishes**: in Admin, wishes with the *Polaroid* style. All of them must be opened, and there must be at
   least `REQUIRED_WISHES` (9), before the wishes page lets Nic continue.
 - **Cat photos**: in Admin, wishes with the *Photo slides* style. Their note is shown under the photos.

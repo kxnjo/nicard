@@ -3,8 +3,8 @@ import { COPY, REQUIRED_WISHES } from '../experienceConfig.js'
 import { wishProgress } from '../experienceState.js'
 import { PageFooter, Sheet } from '../ui.jsx'
 
-// Page 4: the polaroid stack. Each wish counts once she opens its note; decorative photos never count.
-export default function WishesChapter({ wishes, photos, progress, canContinue, onContinue, onWishOpened }) {
+// Page 4: the polaroid stack, wishes only (the scrapbook photos live on page 3). Each counts once she opens its note.
+export default function WishesChapter({ wishes, progress, canContinue, onContinue, onWishOpened }) {
   const c = COPY.wishes
   const { opened, total } = wishProgress(progress.openedWishIds, wishes.map((w) => w.id))
 
@@ -32,7 +32,7 @@ export default function WishesChapter({ wishes, photos, progress, canContinue, o
         </p>
       )}
 
-      <PolaroidDeck wishes={wishes} photos={photos} opened={progress.openedWishIds} onOpen={onWishOpened} />
+      <PolaroidDeck wishes={wishes} opened={progress.openedWishIds} onOpen={onWishOpened} />
       <PageFooter canContinue={canContinue} onContinue={onContinue} label={c.button} hint={c.hint} />
     </div>
   )

@@ -28,8 +28,8 @@ const reach = (id) => {
   return s
 }
 
-test('six chapters in the story order, starting at the welcome page', () => {
-  assert.deepEqual(CHAPTERS, ['welcome', 'birthday-video', 'wrapped-wishes', 'birthday-wishes', 'thirteen-orphans', 'cat-gallery'])
+test('eight chapters in the story order, starting at the welcome page', () => {
+  assert.deepEqual(CHAPTERS, ['welcome', 'birthday-video', 'wrapped-wishes', 'birthday-wishes', 'nic-wall', 'thirteen-orphans', 'cat-gallery', 'closing'])
   assert.equal(initialState.currentChapterId, 'welcome')
   assert.deepEqual(CHAPTERS.filter((id) => isUnlocked(initialState, id)), ['welcome'])
 })
@@ -47,24 +47,30 @@ test('continue is only allowed once the page requirement is met', () => {
   s = run(s, ...wishIds.slice(1).map((id) => ({ type: 'wishOpened', id })))
   assert.equal(reducer(s, next), s, 'one wish still unopened')
   s = run(s, { type: 'wishOpened', id: 'w0' }, next)
+  assert.equal(s.currentChapterId, 'nic-wall')
+  assert.ok(canContinue(s, 'nic-wall', wishIds), 'nothing to finish on the wall')
+  s = reducer(s, next)
   assert.equal(s.currentChapterId, 'thirteen-orphans')
 
   assert.equal(reducer(s, next), s, 'mahjong still playing')
   s = run(s, { type: 'mahjongCompleted' }, next)
   assert.equal(s.currentChapterId, 'cat-gallery')
-  assert.equal(reducer(s, next), s, 'the cat gallery is the last page')
-  assert.equal(canContinue(s, 'cat-gallery', wishIds), false)
-  assert.deepEqual(s.completedChapterIds, CHAPTERS.slice(0, 5))
+  assert.ok(canContinue(s, 'cat-gallery', wishIds), 'no need to view every cat')
+  s = reducer(s, next)
+  assert.equal(s.currentChapterId, 'closing')
+  assert.equal(reducer(s, next), s, 'the closing note is the last page')
+  assert.equal(canContinue(s, 'closing', wishIds), false)
+  assert.deepEqual(s.completedChapterIds, CHAPTERS.slice(0, 7))
 })
 
 test('locked chapters cannot be reached early', () => {
   const s = reducer(initialState, next)
-  for (const id of ['wrapped-wishes', 'cat-gallery', 'nope']) assert.equal(reducer(s, { type: 'goTo', id }), s)
+  for (const id of ['wrapped-wishes', 'closing', 'nope']) assert.equal(reducer(s, { type: 'goTo', id }), s)
   assert.equal(reducer(s, { type: 'goTo', id: 'welcome' }).currentChapterId, 'welcome')
 })
 
 test('revisiting a finished page keeps progress and keeps continue available', () => {
-  const s = reach('cat-gallery')
+  const s = reach('closing')
   const back = reducer(s, { type: 'goTo', id: 'birthday-video' })
   assert.equal(back.currentChapterId, 'birthday-video')
   assert.deepEqual(back.completedChapterIds, s.completedChapterIds)
@@ -152,8 +158,8 @@ test('invalid saved fields are dropped and the page is clamped to what is unlock
     mahjongCompleted: true,
   })
   const unknown = loadState(memory(JSON.stringify({ version: 1, currentChapterId: 'nope', completedChapterIds: CHAPTERS })))
-  assert.deepEqual(unknown.completedChapterIds, CHAPTERS.slice(0, 5), 'the last page is never "completed"')
-  assert.equal(unknown.currentChapterId, 'cat-gallery')
+  assert.deepEqual(unknown.completedChapterIds, CHAPTERS.slice(0, 7), 'the last page is never "completed"')
+  assert.equal(unknown.currentChapterId, 'closing')
 })
 
 test('mute is a saved preference that survives reset', () => {

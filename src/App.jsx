@@ -39,7 +39,7 @@ export default function App() {
   }
 
   if (page === 'lock') {
-    return <Passcode title="Enter the passcode" code="1234" onUnlock={() => setPage('experience')} />
+    return <Passcode title="Enter the passcode" code="6967" onUnlock={() => setPage('experience')} />
   }
   if (page === 'adminLock') {
     return <Passcode title="Admin login" code="1111" onUnlock={() => setPage('admin')} onCancel={() => setPage('lock')} />

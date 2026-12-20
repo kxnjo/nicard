@@ -1,9 +1,9 @@
 import { SlideShow } from '../../Slides.jsx'
 import { COPY } from '../experienceConfig.js'
-import { Sheet } from '../ui.jsx'
+import { PageFooter, Sheet } from '../ui.jsx'
 
-// Page 6, the last one: cats, then a closing note. Free browsing, nothing to finish, no Continue.
-export default function CatGallery({ cats }) {
+// Page 6: cats. Free browsing; Continue is there from the start since there's nothing to finish.
+export default function CatGallery({ cats, canContinue, onContinue }) {
   const c = COPY.cats
   return (
     <div>
@@ -20,16 +20,7 @@ export default function CatGallery({ cats }) {
       ) : (
         <p className="mx-auto mt-10 max-w-sm text-center font-hand text-2xl text-muted">{c.empty}</p>
       )}
-      {/* the scrapbook's closing note: nothing to press, she can stay, flip back through the dots, or just close it */}
-      <Sheet className="mt-16 max-w-xl -rotate-1 px-6 pt-12 pb-10 text-center sm:px-12" tapes={['bg-tape-pink', 'bg-tape-butter']}>
-        <div className="space-y-4 text-lg leading-relaxed">
-          {COPY.closing.map((p, i) => (
-            <p key={p} className={i === COPY.closing.length - 1 ? 'pt-2 font-hand text-4xl leading-tight text-blush' : ''}>
-              {p}
-            </p>
-          ))}
-        </div>
-      </Sheet>
+      <PageFooter canContinue={canContinue} onContinue={onContinue} label={c.button} className="mt-14" />
     </div>
   )
 }
